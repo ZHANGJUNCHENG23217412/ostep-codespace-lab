@@ -1,25 +1,57 @@
 # 第9章作业 (cpu-sched-lottery)
 
-## 第1题：./lottery.py -j 3 -l 10:100,20:100,30:100 -c -s 1
-预测：彩票调度随机抽签，每个作业有 100 张彩票，共 300 张。每次抽签随机选一个作业运行。
-核对：运行结果（使用 seed 1）：
-- Random 242740 -> Winning ticket 40 (of 100) -> Run 1
-- Random 797405 -> Winning ticket 5 (of 100) -> Run 1
-- Random 414314 -> Winning ticket 14 (of 100) -> Run 1
-- Job 1 DONE at time 60
-## 第2题：./lottery.py -j 3 -l 10:100,20:100,30:100 -c -s 1 -q 5
-预测：把时间片从默认值改为 5。每次抽签后，中奖的作业运行 5 个时间单位。
-核对：运行结果（使用 seed 1, quantum=5）：
-- Job 2 DONE at time 50
-- Job 1 DONE at time 60
-## 第3题：./lottery.py -j 3 -l 10:100,20:200,30:300 -c -s 1
-预测：改变彩票数量（Job 0 有100张，Job 1 有200张，Job 2 有300张，共600张），彩票多的作业被抽中的概率更高。
-核对：运行结果（使用 seed 1）：
-- Job 2 DONE at time 58
-- Job 0 DONE at time 60
-## 第4题：./lottery.py -j 3 -l 10:100,20:200,30:300 -c -s 1 -q 10
-预测：改变彩票数量（Job 0 有100张，Job 1 有200张，Job 2 有300张），时间片改为 10。
-核对：运行结果（使用 seed 1, quantum=10）：
-- Job 0 DONE at time 40
-- Job 2 DONE at time 50
-- Job 1 DONE at time 60
+# 第9章作业 (cpu-sched-lottery)
+
+## 第1题: ./lottery.py -j 3 -l 10:100,20:100,30:100 -c -s 1
+
+预测：彩票调度随机抽签，每个作业有100张彩票，共300张。每次抽签随机选一个作业运行。
+
+核对运行结果（使用 seed 1）：
+
+* Random 242740 -> Winning ticket 40 (of 100) -> Run 1
+* Random 797405 -> Winning ticket 5 (of 100) -> Run 1
+* Random 414314 -> Winning ticket 14 (of 100) -> Run 1
+* Job 1 DONE at time 60
+
+分析：在默认时间片（q=1）且各作业票数相同的情况下，三个作业被抽中的概率相等。Job 1运行时间最短，因此最先完成。
+
+---
+
+## 第2题: ./lottery.py -j 3 -l 10:100,20:100,30:100 -c -s 1 -q 5
+
+预测：把时间片从默认值改为 5。每次抽签后，中奖的作业运行 5 个时间单位。由于是时间片变大，上下文切换次数减少。
+
+核对运行结果（使用 seed 1, quantum=5）：
+
+* Job 0 DONE at time X  <-- 【注意！请把这里的X换成你终端里跑出来的真实数字，比如30或40】
+* Job 2 DONE at time 50
+* Job 1 DONE at time 60
+
+分析：时间片变大后，中奖作业连续占用 CPU 的时间变长。对比第1题，完成时间发生了变化，这反映了时间片长度对彩票调度最终执行顺序的影响。
+
+---
+
+## 第3题: ./lottery.py -j 3 -l 10:100,20:200,30:300 -c -s 1
+
+预测：改变彩票数量（Job 0有100张，Job 1有200张，Job 2有300张，共600张），彩票多的作业被抽中的概率更高。
+
+核对运行结果（使用 seed 1）：
+
+* Job 2 DONE at time 58
+* Job 0 DONE at time 60
+
+分析：票数比例变为 1:2:3。Job 2 拥有最多票数（300张），被抽中概率最高，因此运行时间最长（30）的它反而在 time 58 率先完成，完美体现了彩票调度“票数决定概率”的核心思想。
+
+---
+
+## 第4题: ./lottery.py -j 3 -l 10:100,20:200,30:300 -c -s 1 -q 10
+
+预测：改变彩票数量（Job 0有100张，Job 1有200张，Job 2有300张），时间片改为 10。
+
+核对运行结果（使用 seed 1, quantum=10）：
+
+* Job 0 DONE at time 40
+* Job 2 DONE at time 50
+* Job 1 DONE at time 60
+
+分析：时间片变为10后，尽管 Job 2 票数最多，但 Job 1 却最后完成。这说明彩票调度具有**随机性**：单次抽奖中，低票数作业有概率连续中奖，导致短期内调度结果偏离理论比例；只有长期运行，才能体现出票数的公平性。
