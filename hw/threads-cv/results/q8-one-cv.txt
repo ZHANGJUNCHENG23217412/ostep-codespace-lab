@@ -1,0 +1,12 @@
+===== Q8: one-cv-while, 1P+1C, m=1, various sleep strings =====
+--- spec: -P 1,0,0,0,0,0,0 -C 0,0,0,0,0,0,0
+Total time: 5.05 seconds
+exit=0
+--- spec: -P 0,0,0,0,0,0,1 -C 0,0,0,1,0,0,0
+Total time: 6.05 seconds
+exit=0
+--- spec: -P 0,0,1,0,0,0,0 -C 0,0,1,0,0,0,0
+exit=124
+--- spec: -P 0,0,0,0,0,0,0 -C 1,0,0,0,0,0,0
+Total time: 6.07 seconds
+exit=0

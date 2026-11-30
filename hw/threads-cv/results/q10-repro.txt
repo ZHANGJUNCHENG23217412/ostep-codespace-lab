@@ -1,0 +1,29 @@
+===== Q10 reproduction attempts =====
+--- spec: -C 0,0,0,1,0,0,0:0,0,0,0,0,0,0
+run1 rc=1 error: tried to get an empty buffer
+run2 rc=0 OK
+run3 rc=0 OK
+--- spec: -C 0,0,0,0,0,0,1:0,0,0,1,0,0,0
+run1 rc=0 OK
+run2 rc=0 OK
+run3 rc=0 OK
+--- spec: -C 0,0,0,1,0,0,0:0,0,0,1,0,0,0
+run1 rc=124 OK
+run2 rc=124 OK
+run3 rc=1 error: tried to get an empty buffer
+--- spec: -C 0,0,0,0,0,0,1:0,0,0,0,0,0,0
+run1 rc=0 OK
+run2 rc=0 OK
+run3 rc=0 OK
+--- spec: -C 1,0,0,0,0,0,0:0,0,0,1,0,0,0
+run1 rc=0 OK
+run2 rc=1 error: tried to get an empty buffer
+run3 rc=0 OK
+--- spec: -C 0,0,0,1,0,0,0:1,0,0,0,0,0,0
+run1 rc=0 OK
+run2 rc=0 OK
+run3 rc=1 error: tried to get an empty buffer
+--- spec: -C 0,0,0,0,0,0,1:0,0,0,0,0,0,1
+run1 rc=0 OK
+run2 rc=0 OK
+run3 rc=0 OK

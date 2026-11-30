@@ -1,0 +1,11 @@
+===== Q4: sleep at c3, -m 1 =====
+Total time: 13.12 seconds
+
+===== Q5: sleep at c3, -m 3 =====
+Total time: 10.08 seconds
+
+===== Q6: sleep at c6, -m 1 =====
+Total time: 5.05 seconds
+
+===== Q7: sleep at c6, -m 3 =====
+Total time: 5.06 seconds
