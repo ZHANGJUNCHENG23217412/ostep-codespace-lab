@@ -1,0 +1,29 @@
+=== Q6 random seeds bx default(1?) -t2 -M2000 -i4 -r ===
+seed=0 final=2
+seed=1 final=1
+seed=2 final=2
+seed=3 final=1
+seed=4 final=1
+seed=5 final=2
+=== Q7 fixed -i bx=1 -t2 -M2000 ===
+-i 1 -> 1
+-i 2 -> 1
+-i 3 -> 2
+-i 4 -> 2
+-i 5 -> 2
+-i 6 -> 2
+-i 7 -> 2
+-i 8 -> 2
+-i 9 -> 2
+-i 12 -> 2
+=== Q8 fixed -i bx=100 -t2 -M2000 ===
+-i 1 -> 100
+-i 2 -> 100
+-i 3 -> 200
+-i 4 -> 150
+-i 5 -> 160
+-i 6 -> 200
+-i 7 -> 157
+-i 8 -> 150
+-i 9 -> 200
+-i 12 -> 200
